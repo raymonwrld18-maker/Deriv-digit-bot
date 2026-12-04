@@ -37,38 +37,3 @@ jobs:
           git add data.json
           git diff --cached --quiet || git commit -m "Update digit statistics"
           git push
-          name: Deriv Digit Collector
-
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: "2-59/5 * * * *"
-
-permissions:
-  contents: write
-
-jobs:
-  collect:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Get repository files
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install requirements
-        run: pip install websocket-client
-
-      - name: Collect Deriv data
-        run: python collector.py
-
-      - name: Save updated statistics
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
-          git diff --cached --quiet || git commit -m "Update digit statistics"
-          git push
