@@ -1,1 +1,108 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V100 Digit Lab</title>
+<style>
+body{margin:0;background:#101827;color:#eef4ff;font-family:Arial,sans-serif;padding:18px}
+.container{max-width:650px;margin:auto}
+h1{color:#62d9b5}
+.card{background:#1b2940;padding:16px;border-radius:12px;margin:14px 0}
+.value{font-size:27px;font-weight:bold;color:#62d9b5}
+.muted{color:#aab8ca;font-size:14px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px;border-bottom:1px solid #34445c;text-align:left}
+.status{color:#ffd166}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>V100 Digit Lab</h1>
+<p class="muted">Volatility 100 (1s) Index · MATCH analysis</p>
+
+<div class="card">
+<div class="muted">Connection / data status</div>
+<div class="value" id="status">Waiting for data...</div>
+<p class="muted" id="updated">Last update: Not available</p>
+</div>
+
+<div class="card">
+<div class="muted">Current leading digit</div>
+<div class="value" id="leader">--</div>
+<p class="muted">Based on the latest saved analysis</p>
+</div>
+
+<div class="card">
+<h3>Digit frequency</h3>
+<table>
+<thead><tr><th>Digit</th><th>Count</th><th>Frequency</th></tr></thead>
+<tbody id="digits">
+<tr><td colspan="3">Waiting for first data collection...</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="card">
+<h3>Forward MATCH test</h3>
+<div class="value" id="test">Not started</div>
+<p class="muted" id="testinfo">No saved test results yet.</p>
+</div>
+
+<p class="muted">
+This dashboard provides statistical observations, not guaranteed predictions.
+Use demo testing only. It does not place trades.
+</p>
+</div>
+
+<script>
+async function loadData(){
+ const status=document.getElementById("status");
+ try{
+  const response=await fetch("./data.json?t="+Date.now(),{cache:"no-store"});
+  if(!response.ok) throw new Error("Data file not ready");
+  const data=await response.json();
+
+  status.textContent="Data loaded";
+  document.getElementById("updated").textContent=
+   "Last update: "+(data.updated||"Time unavailable");
+
+  document.getElementById("leader").textContent=
+   data.leader===undefined?"--":data.leader;
+
+  const rows=document.getElementById("digits");
+  rows.innerHTML="";
+
+  if(Array.isArray(data.digits)){
+   data.digits.forEach(item=>{
+    const tr=document.createElement("tr");
+    [item.digit,item.count,item.frequency+"%"].forEach(value=>{
+     const td=document.createElement("td");
+     td.textContent=value;
+     tr.appendChild(td);
+    });
+    rows.appendChild(tr);
+   });
+  }else{
+   rows.innerHTML='<tr><td colspan="3">No digit statistics yet</td></tr>';
+  }
+
+  if(data.test){
+   document.getElementById("test").textContent=
+    data.test.hits+"/"+data.test.total+" hits";
+   document.getElementById("testinfo").textContent=
+    "Observed hit rate: "+data.test.rate+"%";
+  }
+ }catch(error){
+  status.textContent="Waiting for collector";
+  document.getElementById("updated").textContent=
+   "The first data file has not been published yet.";
+ }
+}
+loadData();
+setInterval(loadData,60000);
+</script>
+</body>
+</html>
+
