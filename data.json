@@ -1,28 +1,28 @@
 {
-  "updated": "2026-12-07T23:37:50.797434+00:00",
+  "updated": "2026-12-08T00:37:09.793234+00:00",
   "symbol": "1HZ100V",
   "training_ticks": 500,
-  "leader": 5,
+  "leader": 6,
   "digits": [
     {
       "digit": 0,
-      "count": 6,
-      "frequency": 1.2
+      "count": 3,
+      "frequency": 0.6
     },
     {
       "digit": 1,
-      "count": 59,
-      "frequency": 11.8
+      "count": 60,
+      "frequency": 12.0
     },
     {
       "digit": 2,
-      "count": 61,
-      "frequency": 12.2
+      "count": 46,
+      "frequency": 9.2
     },
     {
       "digit": 3,
-      "count": 50,
-      "frequency": 10.0
+      "count": 52,
+      "frequency": 10.4
     },
     {
       "digit": 4,
@@ -31,32 +31,32 @@
     },
     {
       "digit": 5,
+      "count": 60,
+      "frequency": 12.0
+    },
+    {
+      "digit": 6,
       "count": 63,
       "frequency": 12.6
     },
     {
-      "digit": 6,
-      "count": 51,
-      "frequency": 10.2
-    },
-    {
       "digit": 7,
-      "count": 50,
-      "frequency": 10.0
+      "count": 53,
+      "frequency": 10.6
     },
     {
       "digit": 8,
-      "count": 61,
-      "frequency": 12.2
+      "count": 53,
+      "frequency": 10.6
     },
     {
       "digit": 9,
-      "count": 49,
-      "frequency": 9.8
+      "count": 60,
+      "frequency": 12.0
     }
   ],
   "test": {
-    "candidate": 5,
+    "candidate": 6,
     "hits": 54,
     "total": 500,
     "rate": 10.8
